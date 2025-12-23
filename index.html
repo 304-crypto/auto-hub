@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 블로그 자동화 허브</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .input-group textarea {
+            min-height: 100px;
+            resize: vertical;
+            font-family: monospace;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #20bf6b;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #1da65a;
+        }
+
+        .btn-warning {
+            background: #feca57;
+            color: #333;
+        }
+
+        .btn-warning:hover {
+            background: #feb236;
+        }
+
+        .btn-info {
+            background: #4ecdc4;
+            color: white;
+        }
+
+        .btn-info:hover {
+            background: #3db8af;
+        }
+
+        .task-list {
+            margin-top: 20px;
+        }
+
+        .task-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .task-item h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .task-item .meta {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .task-item .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge-main {
+            background: #21759b;
+            color: white;
+        }
+
+        .badge-good {
+            background: #00d2d3;
+            color: white;
+        }
+
+        .status {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .status-info {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .status-success {
+            background: #e8f5e9;
+            color: #388e3c;
+        }
+
+        .prompt-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 10px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .quick-link {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .quick-link:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .btn {
+                width: 100%;
+                margin-right: 0;
+            }
+
+            .task-item .actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 블로그 자동화 허브</h1>
+            <p>한 곳에서 모든 작업을 관리하세요</p>
+        </div>
+
+        <!-- 작업 입력 -->
+        <div class="card">
+            <div class="section-title">
+                <span>📝</span> 새 작업 추가
+            </div>
+
+            <div class="input-group">
+                <label>제목 /// 메인키워드</label>
+                <input type="text" id="taskInput" placeholder="부동산 경매, 1억으로 시작하는 소액 아파트 낙찰 A to Z /// 부동산 경매">
+            </div>
+
+            <div class="input-group">
+                <label>블로그 선택</label>
+                <select id="blogSelect">
+                    <option value="main">Main Cr (credivita.com)</option>
+                    <option value="good">Good Cr (good.credivita.com)</option>
+                </select>
+            </div>
+
+            <button class="btn btn-primary" onclick="addTask()">➕ 작업 추가</button>
+            <button class="btn btn-info" onclick="loadFromSheet()">📊 구글 시트에서 불러오기</button>
+        </div>
+
+        <!-- 작업 목록 -->
+        <div class="card">
+            <div class="section-title">
+                <span>📋</span> 작업 목록
+                <span style="margin-left: auto; font-size: 1rem; color: #666;" id="taskCount">0개 작업</span>
+            </div>
+
+            <div id="taskList" class="task-list">
+                <div style="text-align: center; color: #999; padding: 40px;">
+                    아직 작업이 없습니다. 위에서 작업을 추가해주세요.
+                </div>
+            </div>
+        </div>
+
+        <!-- 빠른 링크 -->
+        <div class="card">
+            <div class="section-title">
+                <span>🔗</span> 빠른 접속
+            </div>
+            <div class="quick-links">
+                <a href="https://perplexity-research-app.onrender.com/" target="_blank" class="quick-link">
+                    📊 Perplexity 리서치
+                </a>
+                <a href="https://forgemini-silk.vercel.app/" target="_blank" class="quick-link">
+                    🔎 Gemini 키워드
+                </a>
+                <a href="https://304-crypto.github.io/sum-maker/" target="_blank" class="quick-link">
+                    ✍️ 썸네일 메이커 1
+                </a>
+                <a href="https://304-crypto.github.io/sum2/" target="_blank" class="quick-link">
+                    🎨 썸네일 메이커 2
+                </a>
+                <a href="https://wp-scheduler.onrender.com/" target="_blank" class="quick-link">
+                    📆 Main Cr 발행
+                </a>
+                <a href="https://wp-scheduler-good.onrender.com/" target="_blank" class="quick-link">
+                    📅 Good Cr 발행
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let tasks = JSON.parse(localStorage.getItem('tasks') || '[]');
+        
+        // 페이지 로드 시 작업 목록 표시
+        updateTaskList();
+
+        function addTask() {
+            const input = document.getElementById('taskInput').value.trim();
+            const blog = document.getElementById('blogSelect').value;
+            
+            if (!input) {
+                alert('제목과 키워드를 입력해주세요!');
+                return;
+            }
+
+            if (!input.includes('///')) {
+                alert('제목 /// 키워드 형식으로 입력해주세요!');
+                return;
+            }
+
+            const [title, keyword] = input.split('///').map(s => s.trim());
+            
+            const task = {
+                id: Date.now(),
+                title,
+                keyword,
+                blog,
+                status: 'pending',
+                createdAt: new Date().toLocaleString('ko-KR')
+            };
+
+            tasks.push(task);
+            saveTasks();
+            updateTaskList();
+
+            // 입력 필드 초기화
+            document.getElementById('taskInput').value = '';
+            
+            alert('✅ 작업이 추가되었습니다!');
+        }
+
+        function updateTaskList() {
+            const listDiv = document.getElementById('taskList');
+            const countSpan = document.getElementById('taskCount');
+            
+            countSpan.textContent = `${tasks.length}개 작업`;
+
+            if (tasks.length === 0) {
+                listDiv.innerHTML = `
+                    <div style="text-align: center; color: #999; padding: 40px;">
+                        아직 작업이 없습니다. 위에서 작업을 추가해주세요.
+                    </div>
+                `;
+                return;
+            }
+
+            listDiv.innerHTML = tasks.map(task => `
+                <div class="task-item">
+                    <h3>${task.title}</h3>
+                    <div class="meta">
+                        <span class="badge ${task.blog === 'main' ? 'badge-main' : 'badge-good'}">
+                            ${task.blog === 'main' ? 'Main Cr' : 'Good Cr'}
+                        </span>
+                        <span style="margin-left: 10px;">키워드: <strong>${task.keyword}</strong></span>
+                        <span style="margin-left: 10px; color: #999;">등록: ${task.createdAt}</span>
+                    </div>
+                    
+                    <div class="actions">
+                        <button class="btn btn-success" onclick="copyPerplexityPrompt(${task.id})">
+                            📊 1. Perplexity 프롬프트 복사
+                        </button>
+                        <button class="btn btn-warning" onclick="openPerplexity()">
+                            🔗 Perplexity 열기
+                        </button>
+                        <button class="btn btn-info" onclick="copyGeminiPrompt(${task.id})">
+                            🤖 2. Gemini에 붙여넣기용 복사
+                        </button>
+                        <button class="btn btn-warning" onclick="openThumbnailMaker(${task.id}, 1)">
+                            ✍️ 3-1. 썸네일 메이커 1
+                        </button>
+                        <button class="btn btn-warning" onclick="openThumbnailMaker(${task.id}, 2)">
+                            🎨 3-2. 썸네일 메이커 2
+                        </button>
+                        <button class="btn btn-primary" onclick="deleteTask(${task.id})">
+                            🗑️ 삭제
+                        </button>
+                    </div>
+                    
+                    <div id="status-${task.id}"></div>
+                </div>
+            `).join('');
+        }
+
+        function copyPerplexityPrompt(taskId) {
+            const task = tasks.find(t => t.id === taskId);
+            const prompt = `[${task.title} /// ${task.keyword}]
+제목을 참고하여 검색하고 제목과 최대한 일치하는 항목으로 검색 및 서칭하여 제목/내용 1500자 이상으로 숫자와 데이터로 정리한다.
+현재와 가장 가까운 기사, 문서를 활용한다.
+특히 검색한 내용에 대해 데이터와 숫자는 정확하게 입력한다`;
+
+            navigator.clipboard.writeText(prompt).then(() => {
+                const statusDiv = document.getElementById(`status-${taskId}`);
+                statusDiv.innerHTML = `
+                    <div class="status status-success">
+                        ✅ Perplexity 프롬프트가 클립보드에 복사되었습니다!<br>
+                        → Perplexity 앱을 열어서 붙여넣기(Ctrl+V) 하세요.
+                    </div>
+                `;
+
+                // 프롬프트 표시
+                setTimeout(() => {
+                    statusDiv.innerHTML += `
+                        <div class="prompt-box">${prompt}</div>
+                    `;
+                }, 500);
+            });
+        }
+
+        function copyGeminiPrompt(taskId) {
+            const task = tasks.find(t => t.id === taskId);
+            const placeholder = `[Perplexity 결과를 여기에 붙여넣으세요]`;
+            
+            const prompt = `제목: ${task.title}
+키워드: ${task.keyword}
+
+리서치 결과:
+${placeholder}
+
+위 내용을 바탕으로 블로그 포스트를 작성해주세요.`;
+
+            navigator.clipboard.writeText(prompt).then(() => {
+                const statusDiv = document.getElementById(`status-${taskId}`);
+                statusDiv.innerHTML = `
+                    <div class="status status-info">
+                        📋 기본 템플릿이 복사되었습니다!<br>
+                        1. Perplexity 결과를 복사하세요<br>
+                        2. Gemini에서 붙여넣기<br>
+                        3. [Perplexity 결과를 여기에 붙여넣으세요] 부분에 실제 결과 붙여넣기<br>
+                        4. 실행!
+                    </div>
+                `;
+            });
+        }
+
+        function openPerplexity() {
+            window.open('https://perplexity-research-app.onrender.com/', '_blank');
+        }
+
+        function openThumbnailMaker(taskId, makerVersion) {
+            const task = tasks.find(t => t.id === taskId);
+            
+            // 제목을 유연하게 줄바꿈 처리
+            const formattedTitle = formatTitleForThumbnail(task.title);
+            
+            // 클립보드에 복사
+            navigator.clipboard.writeText(formattedTitle).then(() => {
+                const statusDiv = document.getElementById(`status-${taskId}`);
+                const makerUrl = makerVersion === 2 
+                    ? 'https://304-crypto.github.io/sum2/' 
+                    : 'https://304-crypto.github.io/sum-maker/';
+                const makerName = makerVersion === 2 ? '썸네일 메이커 2' : '썸네일 메이커 1';
+                
+                statusDiv.innerHTML = `
+                    <div class="status status-info">
+                        📋 제목이 줄바꿈되어 클립보드에 복사되었습니다!<br>
+                        → ${makerName}에서 Ctrl+V로 붙여넣으세요.<br>
+                        <br>
+                        <strong>복사된 내용:</strong><br>
+                        <div class="prompt-box">${formattedTitle}</div>
+                        <br>
+                        <strong>추천 설정:</strong><br>
+                        • 폰트 크기: 100-120px<br>
+                        • 폰트 굵기: 900<br>
+                        • 배경: 검정 (#000000)<br>
+                        • 글씨: 노랑 (#FFD700) 또는 흰색<br>
+                        • 테두리: 노랑 (#FFD700)
+                    </div>
+                `;
+            });
+            
+            // 썸네일 메이커 열기
+            const url = makerVersion === 2 
+                ? 'https://304-crypto.github.io/sum2/' 
+                : 'https://304-crypto.github.io/sum-maker/';
+            window.open(url, '_blank');
+        }
+
+        function formatTitleForThumbnail(title) {
+            // 제목을 자연스럽게 줄바꿈 처리
+            // 쉼표, 괄호 등에서 줄바꿈
+            
+            let result = title;
+            
+            // 1. 괄호가 있는 경우 괄호 앞에서 줄바꿈
+            if (result.includes('(')) {
+                result = result.replace(/\s*\(/g, '
+(');
+                return result;
+            }
+            
+            // 2. 쉼표가 있는 경우 쉼표 뒤에서 줄바꿈
+            if (result.includes(',')) {
+                result = result.replace(/,\s*/g, '
+');
+                return result;
+            }
+            
+            // 3. "추천", "비법", "방법" 등의 키워드 앞에서 줄바꿈
+            const keywords = ['추천', '비법', '방법', '완벽', '가이드', '정리', '총정리', 'A to Z', 'TOP', '공식'];
+            for (const keyword of keywords) {
+                if (result.includes(keyword)) {
+                    const parts = result.split(keyword);
+                    if (parts.length > 1) {
+                        result = parts[0].trim() + '
+' + keyword + parts.slice(1).join(keyword);
+                        return result;
+                    }
+                }
+            }
+            
+            // 4. 긴 제목의 경우 중간쯤에서 자연스럽게 줄바꿈 (15자 기준)
+            if (result.length > 15) {
+                const words = result.split(' ');
+                if (words.length > 1) {
+                    const mid = Math.floor(words.length / 2);
+                    result = words.slice(0, mid).join(' ') + '
+' + words.slice(mid).join(' ');
+                    return result;
+                }
+            }
+            
+            // 5. 기본 - 원본 그대로
+            return result;
+        }
+
+        function deleteTask(taskId) {
+            if (confirm('이 작업을 삭제하시겠습니까?')) {
+                tasks = tasks.filter(t => t.id !== taskId);
+                saveTasks();
+                updateTaskList();
+            }
+        }
+
+        function loadFromSheet() {
+            const sheetData = prompt('구글 시트 데이터를 붙여넣으세요.\n형식: 제목 /// 키워드 (TAB) 블로그구분\n여러 줄 가능');
+            
+            if (!sheetData) return;
+
+            const lines = sheetData.trim().split('\n');
+            let addedCount = 0;
+
+            lines.forEach(line => {
+                const parts = line.split('\t');
+                if (parts.length >= 1) {
+                    const titleKeyword = parts[0].trim();
+                    const blog = parts[1] ? parts[1].trim().toLowerCase() : 'main';
+                    
+                    if (titleKeyword.includes('///')) {
+                        const [title, keyword] = titleKeyword.split('///').map(s => s.trim());
+                        
+                        tasks.push({
+                            id: Date.now() + addedCount,
+                            title,
+                            keyword,
+                            blog: blog.includes('good') ? 'good' : 'main',
+                            status: 'pending',
+                            createdAt: new Date().toLocaleString('ko-KR')
+                        });
+                        
+                        addedCount++;
+                    }
+                }
+            });
+
+            saveTasks();
+            updateTaskList();
+            alert(`✅ ${addedCount}개의 작업이 추가되었습니다!`);
+        }
+
+        function saveTasks() {
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+        }
+    </script>
+</body>
+</html>
